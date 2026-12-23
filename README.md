@@ -1,64 +1,45 @@
-# 🍓 Sistema de Irrigação Automática para Moranguinhos
+# Strawberry Irrigation System
 
-Sistema de irrigação inteligente e automatizado desenvolvido em C para microcontrolador PIC, projetado especificamente para o cultivo de morangos. O sistema monitora continuamente as condições do solo e da água, mantendo controle rigoroso do pH para promover o crescimento saudável das plantas.
+Automatic irrigation for strawberries, with a PIC16F877A microcontroller. It controls the soil moisture, the pH of the water and the level of the reservoir, and shows the current step on an LCD.
 
----
+Final project at UFSC Araranguá, Computer Engineering, 2025. It includes the firmware, the Proteus simulation and the circuit board layout.
 
-## ⚙️ Funcionalidades
+## How it works
 
-### 💧 Monitoramento e Irrigação
-- Monitora continuamente a umidade do solo
-- Ativa a irrigação automaticamente quando a umidade cai abaixo de 40%
-- Desliga o aspersor ao atingir 60% de umidade
-- Se a umidade já estiver acima de 60% ao acionar irrigação forçada, irriga por apenas 10 segundos
+1. The soil moisture falls below 40%.
+2. The system fills the reservoir. It uses rainwater first and pumps water from the river only when needed.
+3. It corrects the pH to the range of 5.5 to 6.5, adding acid or base and mixing after each dose.
+4. It irrigates until the moisture reaches 60%.
 
-### 🪣 Gerenciamento do Reservatório
-- Prioriza o uso de água da chuva
-- Aciona bomba para captação de água do rio quando necessário
-- Três sensores de nível: nível adequado, nível alto e nível alto2
-- Proteção automática contra transbordamento
+A button forces the irrigation at any time, with the same safety checks. If the soil is already above 60%, it irrigates for only 10 seconds. A drain valve protects the plants in heavy rain.
 
-### 🧪 Controle de pH
-- Mantém o pH na faixa ideal para morangueiros: **5,5 a 6,5**
-- Adiciona base se o pH estiver ácido, e ácido se estiver básico
-- Dosagem ajustada automaticamente para pH muito fora da faixa
-- Misturador acionado após cada adição para homogeneização
-- Irrigação só é liberada após o pH estar dentro da faixa ideal
+## Hardware
 
-### 🔒 Segurança
-- Botão de irrigação forçada com verificações de segurança mantidas
-- Proteção contra encharcamento em chuvas intensas via válvula de escoamento
+| Part | Use |
+|---|---|
+| PIC16F877A | Control |
+| Soil moisture and pH sensors | Analog inputs |
+| 3 level sensors | Reservoir level |
+| Pump, sprinkler, drain valve, mixer | Outputs |
+| Character LCD | Current values and messages |
 
-### 📟 Interface com Usuário
-- Display LCD com informações em tempo real
-- Exibe pH e umidade no modo de espera
-- Informa a etapa em curso durante operação ("Bomba ligada", "Ajustando pH", "Irrigando")
-- Alertas específicos para diferentes situações
-
----
-
-## 🛠️ Tecnologias e Componentes
-
-- **Linguagem:** C
-- **Microcontrolador:** PIC (MPLab)
-- **Sensores:** Umidade do solo, pH, nível de água (x3)
-- **Atuadores:** Bomba, aspersor, válvula de escoamento, misturador
-- **Interface:** Display LCD
-
----
-
-## 📁 Estrutura do Repositório
+## Repository
 
 ```
-├── MPLab/          # Código-fonte e projeto MPLab
-├── Simulacao/      # Arquivos de simulação
-├── Placa/          # Arquivos da placa de circuito
-├── TF MicMic.pdf   # Relatório do projeto
-└── TF micmic.mp4   # Vídeo de demonstração
+MPLab/          firmware (MPLAB X project, XC8 compiler)
+Simulacao/      Proteus simulation
+Placa/          circuit board layout (Proteus)
+TF MicMic.pdf   report, in Portuguese
+TF micmic.mp4   demonstration video, in Portuguese
 ```
 
----
+## Open the project
 
-## 📚 Contexto Acadêmico
+- **Firmware:** open `MPLab/Projeto Final.X` in MPLAB X and build with XC8.
+- **Simulation:** open `Simulacao/TrabalhoFinal.pdsprj` in Proteus and load the `.hex` file created by the build into the microcontroller.
 
-Trabalho Final desenvolvido na UFSC — Campus Araranguá, Curso de Engenharia da Computação.
+## Authors
+
+Leticia Veran and Valentina Ragnini
+
+The LCD library (`lcd.h`) is by [electroSome](https://electrosome.com/).
